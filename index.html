@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:#111}
+body{font:15px/1.45 "Source Serif 4",Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.page{max-width:780px;margin:0 auto;padding:56px 24px 64px}
+header{text-align:center;margin-bottom:18px}
+h1{font-size:30px;font-weight:600;margin:0;letter-spacing:.01em}
+.contact{margin-top:6px;font-size:14px;color:#333}
+.contact span+span::before{content:"·";margin:0 8px;color:#888}
+h2{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px;padding-bottom:3px;border-bottom:1px solid #111}
+.item{margin-bottom:9px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row b{font-weight:600}
+.row span{white-space:nowrap}
+.sub{font-style:italic}
+ul{margin:2px 0 0;padding-left:18px}
+li{margin:1px 0}
+.skills{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:3px 12px}
+.skills dt{font-weight:600}.skills dd{margin:0}
+.gap{color:#9a9a9a}
+body.locked .tools{display:none}
+.lock{max-width:320px;margin:18vh auto 0;text-align:center;font-family:system-ui,sans-serif}
+.lock h1{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 16px}
+.lock input[type=password]{width:100%;font:16px system-ui,sans-serif;padding:11px 12px;border:1px solid #ccc;border-radius:8px}
+.lock input[type=password]:focus{outline:2px solid #111;outline-offset:1px}
+.lock label{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0;font-size:14px;color:#444}
+.lock button{width:100%;font:600 15px system-ui,sans-serif;padding:11px;min-height:44px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer}
+.lock button:disabled{opacity:.6;cursor:wait}
+.lock p{min-height:1.4em;font-size:14px;color:#b00020;margin:10px 0 0}
+.tools{position:fixed;top:12px;right:12px;display:flex;gap:4px;align-items:center;font:13px/1 system-ui,sans-serif;background:rgba(255,255,255,.92);border:1px solid #e3e3e3;border-radius:8px;padding:4px}
+.tools button{border:0;background:none;font:inherit;color:#444;padding:8px 10px;min-height:32px;border-radius:5px;cursor:pointer}
+.tools button:hover{background:#f2f2f2}
+.tools svg{display:block;width:16px;height:16px}
+.tools button[aria-pressed=true]{background:#111;color:#fff}
+.tools i{width:1px;height:18px;background:#e3e3e3;margin:0 2px}
+.tools button:focus-visible{outline:2px solid #111;outline-offset:1px}
+#msg{position:fixed;top:56px;right:14px;font:12px system-ui,sans-serif;color:#666}
+@media(max-width:600px){.page{padding-top:64px}.skills{grid-template-columns:minmax(0,1fr)}.skills dd{margin-bottom:5px}}
+.page.snap{position:absolute;left:-10000px;top:0;width:780px;max-width:none;margin:0;padding:40px 44px 44px;background:#fff}
+.snap .skills{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)!important}.snap .skills dd{margin-bottom:0!important}
+@media print{.tools,#msg{display:none}.page{padding:0;max-width:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div class="tools" role="toolbar" aria-label="CV options">
+  <button id="v-t" data-v="t" aria-pressed="true">Tech</button>
+  <button id="v-f" data-v="f" aria-pressed="false">Finance</button>
+  <i></i>
+  <button id="pdf">PDF</button>
+  <button id="copy" aria-label="Copy CV text" title="Copy text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+  <button id="img" aria-label="Copy CV as image" title="Copy as image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button>
+  <i></i>
+  <button id="relock" aria-label="Lock CV" title="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+</div>
+<div id="msg" role="status"></div>
+<main class="page" id="cv">
+  <form class="lock" id="lock">
+    <h1>CV</h1>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+    <label><input type="checkbox" id="rem"> Remember on this device</label>
+    <button id="go">Unlock</button>
+    <p id="err" role="alert"></p>
+  </form>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+let CV=null;
+const ENC={"iter":600000,"salt":"TPV8hZvAgXD/aOkfFllLCw==","iv":"eOzzaISwUtj8V1ve","ct":"/LzHqq7k0wdHBE6dp0mOFrXqJMkImO56TmrJjZR4cHrDeZY7DUL3UzPR6/9Nf1ig6QccjlczCWCqGQ4ZMkFZOwwfkPBGcB84O6TfKyFuTUzO9c6Knb+AdXo+Vvv1wrrxLSYFY12BI5Fx8t6vMnnjXExEClwUaCJma84yMKrRI9nISq6S3M4l+as8qV/7izx2aackXld5aMgePbX8etLUK8IfpUdotyJjxuCIVztQSYeZThkHJqj3Ve8nt9ylbs8GRkoXr4gpaTybzQxaIu9xjjMFwpIwYphT/V/Pda2kj0LIljm4zagTQz0GaZlkb0k03MvXlvRBLkk2x1EjrwFssJb15QjUCKdrlFgoS8ShuHqYXu0mkIOGfkzap9dKtbr5r+gZdnjlr0Ih+faX5R7drp43tOm4dTRdgecCVBUFPqxDVo+/7PP7npaTVA3HfyzTCfDdA52IBGvM6m5/8SBbbg/5GehBtDg3c1NDfBJY1Z2qwPqQTD1jLf2+5PsMGN9WVxZkNG8AAgNpJEdB++/OS878DkEuMRfkeMkLoHkuCRfGnRd6gVXq/4ciKt1CzL/tss+FgmLWcwfCeXt2DfCCKHkJEiPqRPkIL7d/Xy/aja0PUex21AivqUTy8IMNWAJlrT0myf+P0uOoBYYJ6ABmd/4ZYLomFkMztgRoK2RE6/IRw9ESj7bkdN7Li4SDgwcn38JdwKO6LDSCPBqEFy5si2AJ5yu/aWQQTYA0+VSpapLgZOnJA3SE7PaBBWLVGzmFM+2xIgDf45ynmGP1y78L3FfMmFJFhTDfS0l6mS94pYEvLC28xx4mMLVHQRMjrqGMVczHIa5qbtFLe8xfCprSKYK2rFYmQW1J7narPIKFSaqwhr1ZYHYqDK/WO2h2UT+z++pB+0G/UUoAgVyywq1jqlag8pnRUOi/pbi6V4YtrNSc8/FfoiprcrgrHNChC+7KU5KjEOnoQx6oxo2d8Gp3T6Skwh8DJtnU/UBnvJ3Sa2sTM48Dv1uzS4LHnDtUVwFkjbvL2eCvfmbZOfTgyUqDbKPlG42LdKmGHG82dvtg+ammj8lTBApwZEjeEtvMq91DjBTPSOHrJUkY67nMysL55dzbG0k8A8FfKTKhIJp2kjnUhc7pJrs0idcvEmqJAY93fzsDe/DS8AHoIath29fh6bgOJ53PTr+fDNoNl7/7IP342vCloD0qDvwUwVEHit45LdvJCLrWfWb+rPbsiacYk8vYMmdjWKAnZES/TKJRt94i2boupkai+OnmKKZ/N2t3/0vbJayDhvxTohEk+jeT/oZne/srOHrRS0802DB+O4jYA5QfNMLiQo8ElQFvZZwDq2xV6evBivkMsde+CZunXNEAD6r1BHIXUS+5+YC8p+7zOlfmwhnkfQkAfm+TZB9E+9SNBn/Tb35BGWRhnE+SZYzrmUYx6XPDerwO1r7IpMLj235vPKwmCVvy2Z0iiBSRxYmyORPLaeX7zF5wQkRM3nrVbpEjiwE9zM951Wosdaxk7EHB8tz1Q8jK0rTdylgBBkzU4S0efW0QaT7EM9jvizkbcpNmcp5dkad9ThBHZNHkxYCOoXBwge3IBx/R7t7JNvvD4ej5Q2Ub16RGJV3tg6WsiveD8CLvQsF6Z4KmEybmDfLBIINFgkemFMIyK24kNzLm04jRHknW90UwBXSyHJI4Byg7RUkAjR3ztwWXyNQttPAo10Ji+GjXPTYDj2L9eDkNy7MMd/f8Euzq89SK4xRysgBfrU3Q9qSXsqdFcr6Tvq7r/ZsLmTMEQIZJAsTYOwhK5vPuPsJn2Ztwfu+xYimvKIQKzuPMWmrTxt7rSA0QKRuLLeL7ZoXzsygLnDNQxULd/qeFUk4toQlngyic/H6HmXq7APhh45rguxYsS88B9AJaeEU/6xPe+XAZYZZaVpmWK2NTKijJSOL+n4B/Ri15CnDonm5z8jQqFg06ai/wE0DLv3P6tXMFp01EUcqhkoEP2tCgcpjO47ecbcdCi5eFTq3d21wJEQwMeqxroDOjuS0DNZ1RN+NKvqEgbFxY23nGCiJzkGBZ3OU3rm7OEK863ybEhcatroNmh791ygekNGRidG/UjQbdPPpF5em9WbPq7daSbqEStCBFanYbGXgIDdEFpxo1O+4kJNMW45jkgqY5aGxjLpMLc2olkNwy8drGBBcwdaKCbnXQSgZwtX1VW6pIJYQLV8a4NcjPs0WeNVljgrS8/MU5TPPmVnr9zQHzLIp/WQQ91G1eNk/u/WQGbUjC4kZ1QfS07yLBI/fGcr91zW2gahw1t58ZttghAO78bAexgQEoz66xbGn/Tk6ZH1Kjx8fft+YbTeSqDKlCxZXGNOvvpNUh8t2swVPnUnMuN/EDEIR+PeWXXwcdkT1NPRr4KXsFd3bhuDuWPDGWvaqSeYwU1X0RXv7+lRHVhWKWvNlzV1fB3N9yP9pnR05EEQLqlzfCBDnzJjmQTALYNTU4gFEzfLDWk2cCmPoutH7E7cIiaCl+FMCZiXOyG5onLthpcjMLaJkLPirjw01ZGF/14/OedYx7dTM4n40FJ1c9rp4v82xm82Eo7neJIAWdLXjo/sS94YZIdojFRWCAIVFGaWNF8IqEq0JRcLaZfaT7U2QaWDwLLHr68dzYh3uUTaYrJU+CIcIiIIdn3QzXVDx61tl9CviiVOSO+qEGVCZK71ijg5V/qp1383aaGXF541FOEIffmmiPHLzF1stRN+GkhqFqmqKQD4kZXSPhFFm4j3ulNCrjsdUhY9/u8KNs8vEr5gOzNRlXWwxf58u+FQZiLHAZQfErxf+kjBCu1KqK3JcFPT3APFYrQT7PTsfpTEX6maCzpmUEEzKYwC2fiUgEYmxbcytTgWZ4LbZ2PT2lHCpOU6zmDFgLjTx356H+ftA9jqXltyXmMiuMWhyjH72tpCT+YAJWUDZTME65m/XbwjkpHulA+CBEzZLMnrWYdj9vX1cxBJEGspS7upRhpPXNx72TXt8pW/3/IQ0aA1hmuHc0sll/vO+TlOCqyVOftATaU7RrsSFhEqAA8cveGQ21r0Nt8ibKiOf+ssL7jnyTjItBsPpRXw0lOBIIbxv2x8QjYVAVGSoS1l6ILhopUaCgvIotAmmhunB4uVX9vcGZWeURTUuiH7/dZHXFDFGiCSFf1ai4g43iwLIGe68gcPDIfRDJXWSKCWDKKEN+hkjvWtWfPQ274SWbgFaBqyyWVNIyj/+YNDxFfOtLU6IEAKSrRZevAbb7cc1i22vyarpHzGDzCMLsk1GvpKD/PeCEgpzWQ65uETlW3Zi1XqaJlvnUw/bIi88NB+uWylllH3iG/dJefxausLIUO7liWk+2o9+jzZ8vZJS1ygs9fARCmuFMDsk9tgkeZCnEUqnfsO5Q/DKzNs/JfO4zKFDF8zx8i7OS1aqGQfz2p7PzJXB5OT0/dQS45Vj2RP3dEpaFWbxAeOn50mQZ1vedVVhkjCpR7sr8/MfxBXTOjMYx01ysP0egU/7ftxQID0J/GXExF6jywycY"};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fill=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="gap">[$1]</span>');
+const ctext=()=>CV.contact.map(c=>c.t||c);
+const ok=(o,v)=>!o.v||o.v.includes(v);
+const NAMES={t:"Tech",f:"Finance"};
+let ver="t",snap=null;
+const touch=matchMedia("(pointer:coarse)").matches;
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+function makeImg(){
+  if(snap&&snap.v===ver)return snap.p;
+  const v=ver;
+  const p=(async()=>{
+    if(!window.html2canvas)throw new Error("lib");
+    if(document.fonts)await document.fonts.ready;
+    const box=document.createElement("div");
+    box.className="page snap";box.innerHTML=$("cv").innerHTML;
+    document.body.appendChild(box);
+    try{
+      const c=await html2canvas(box,{scale:2,backgroundColor:"#ffffff",logging:false});
+      return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("blob")),"image/png"));
+    }finally{box.remove()}
+  })();
+  snap={v,p};
+  p.catch(()=>{if(snap&&snap.p===p)snap=null});
+  return p;
+}
+
+function view(v){
+  const out=[];
+  for(const k of CV.order[v]){
+    const s=CV.sec[k];
+    if(s.rows){out.push({title:s.title,rows:s.rows[v]});continue}
+    const items=s.items.filter(i=>ok(i,v)).map(i=>({...i,b:(i.b||[]).filter(b=>ok(b,v)).map(b=>b.x)}));
+    if(items.length)out.push({title:s.title,items});
+  }
+  return out;
+}
+
+function render(){
+  $("cv").innerHTML=
+    `<header><h1>${fill(CV.name)}</h1><div class="contact">${CV.contact.map(c=>c.u?`<span><a href="${esc(c.u)}">${esc(c.t)}</a></span>`:`<span>${fill(c)}</span>`).join("")}</div></header>`+
+    view(ver).map(s=>`<section><h2>${esc(s.title)}</h2>`+
+      (s.rows?`<dl class="skills">${s.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${fill(r[1])}</dd>`).join("")}</dl>`:
+      s.items.map(i=>`<div class="item">`+
+        (i.h?`<div class="row"><b>${fill(i.h)}</b><span>${fill(i.d||"")}</span></div>`:"")+
+        (i.s?`<div class="sub">${fill(i.s)}</div>`:"")+
+        (i.b.length?`<ul>${i.b.map(b=>`<li>${fill(b)}</li>`).join("")}</ul>`:"")+
+      `</div>`).join(""))+
+    `</section>`).join("");
+  for(const b of document.querySelectorAll("[data-v]"))b.setAttribute("aria-pressed",String(b.dataset.v===ver));
+  snap=null;
+  if(touch)setTimeout(()=>makeImg().catch(()=>{}),800);
+}
+
+function setVer(v,save){
+  ver=v==="f"?"f":"t";
+  render();
+  if(save){
+    try{localStorage.setItem("cv-version",ver)}catch(e){}
+    const h=ver==="f"?"#finance":"#tech";
+    if(location.hash!==h)history.replaceState(null,"",h);
+  }
+}
+
+function plain(){
+  const L=[CV.name,ctext().join(" | ")];
+  for(const s of view(ver)){
+    L.push("",s.title.toUpperCase());
+    if(s.rows){for(const r of s.rows)L.push(`${r[0]}: ${r[1]}`);continue}
+    for(const i of s.items){
+      if(i.h)L.push(i.d?`${i.h} (${i.d})`:i.h);
+      if(i.s)L.push(i.s);
+      for(const b of i.b)L.push(`- ${b}`);
+    }
+  }
+  return L.join("\n");
+}
+
+function makePdf(){
+  const {jsPDF}=window.jspdf;
+  const d=new jsPDF({unit:"mm",format:"a4"});
+  const Lm=18,Rm=192,W=Rm-Lm,C=105;
+  let y=18;
+  const need=h=>{if(y+h>284){d.addPage();y=18}};
+  const put=(s,size,style,x,w,align)=>{
+    d.setFont("times",style);d.setFontSize(size);d.setTextColor(17,17,17);
+    const lines=d.splitTextToSize(s,w),lh=size*0.3528*1.25;
+    need(lines.length*lh);
+    d.text(lines,align?C:x,y,{baseline:"top",lineHeightFactor:1.25,align:align||"left"});
+    y+=lines.length*lh;
+  };
+  put(CV.name,20,"bold",Lm,W,"center");y+=1.5;
+  put(ctext().join("  ·  "),10,"normal",Lm,W,"center");y+=2;
+  for(const s of view(ver)){
+    y+=4;need(12);
+    put(s.title.toUpperCase(),10.5,"bold",Lm,W);
+    d.setDrawColor(17,17,17);d.setLineWidth(0.3);d.line(Lm,y+0.4,Rm,y+0.4);y+=2.4;
+    if(s.rows){
+      for(const r of s.rows){
+        const y0=y;put(r[0],10.5,"bold",Lm,30);const y1=y;y=y0;
+        put(r[1],10.5,"normal",Lm+32,W-32);y=Math.max(y,y1)+0.6;
+      }
+      continue;
+    }
+    for(const i of s.items){
+      if(i.h){
+        need(6);
+        if(i.d){d.setFont("times","normal");d.setFontSize(10.5);d.text(i.d,Rm,y,{baseline:"top",align:"right"})}
+        put(i.h,10.5,"bold",Lm,W-40);
+      }
+      if(i.s)put(i.s,10.5,"italic",Lm,W);
+      for(const b of i.b){
+        need(5);d.setFont("times","normal");d.setFontSize(10.5);
+        d.text("\u2022",Lm+1,y,{baseline:"top"});
+        put(b,10.5,"normal",Lm+5,W-5);y+=0.4;
+      }
+      y+=1.8;
+    }
+  }
+  return d.output("blob");
+}
+
+const msg=t=>{$("msg").textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>{$("msg").textContent=""},3000)};
+
+for(const b of document.querySelectorAll("[data-v]"))b.addEventListener("click",()=>setVer(b.dataset.v,true));
+
+$("copy").addEventListener("click",async()=>{
+  const btn=$("copy"),icon=btn.innerHTML;
+  try{await navigator.clipboard.writeText(plain());btn.innerHTML=TICK;msg("Copied");setTimeout(()=>{btn.innerHTML=icon},1500)}
+  catch(e){msg("Copy blocked by browser")}
+});
+
+$("pdf").addEventListener("click",()=>{
+  if(!window.jspdf){msg("PDF tool didn't load");return}
+  try{dl(makePdf(),`CV ${NAMES[ver]}.pdf`)}catch(e){msg("Couldn't make the PDF")}
+});
+
+$("img").addEventListener("click",async()=>{
+  const btn=$("img"),icon=btn.innerHTML,name=`CV ${NAMES[ver]}.png`;
+  const done=t=>{btn.innerHTML=TICK;msg(t);setTimeout(()=>{btn.innerHTML=icon},1500)};
+  try{
+    if(touch&&navigator.canShare){
+      const file=new File([await makeImg()],name,{type:"image/png"});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"CV"});done("Shared");return}
+    }
+    if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){
+      await navigator.clipboard.write([new ClipboardItem({"image/png":makeImg()})]);
+      done("Image copied");return;
+    }
+    throw new Error("unsupported");
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    try{dl(await makeImg(),name);done("Image downloaded")}catch(e2){msg("Couldn't make the image")}
+  }
+});
+
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const tob64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const KEY="cv-key";
+async function derive(pw){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(ENC.salt),iterations:ENC.iter},base,256);
+}
+async function unlockWith(bits){
+  const key=await crypto.subtle.importKey("raw",bits,"AES-GCM",false,["decrypt"]);
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(ENC.iv)},key,b64(ENC.ct));
+  CV=JSON.parse(new TextDecoder().decode(plain));
+  document.body.classList.remove("locked");
+  let start=location.hash==="#finance"?"f":location.hash==="#tech"?"t":null;
+  if(!start){try{start=localStorage.getItem("cv-version")}catch(e){}}
+  setVer(start||"t",false);
+}
+addEventListener("hashchange",()=>{if(!CV)return;if(location.hash==="#finance")setVer("f",false);else if(location.hash==="#tech")setVer("t",false)});
+$("lock").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const go=$("go");go.disabled=true;go.textContent="Unlocking…";$("err").textContent="";
+  try{
+    const bits=await derive($("pw").value);
+    await unlockWith(bits);
+    if($("rem").checked){try{localStorage.setItem(KEY,tob64(bits))}catch(e){}}
+  }catch(err){
+    $("err").textContent="Wrong password";go.disabled=false;go.textContent="Unlock";$("pw").select();
+  }
+});
+$("relock").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+(async()=>{
+  let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved){try{await unlockWith(b64(saved).buffer)}catch(e){try{localStorage.removeItem(KEY)}catch(e2){}}}
+  if(!CV)$("pw").focus();
+})();
+}
+</script>
+</body>
+</html>
